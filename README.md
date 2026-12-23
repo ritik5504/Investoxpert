@@ -1,143 +1,233 @@
-# InvestoXpert
+# InvestoXpert – Real Estate Homepage
 
-A responsive real-estate website prototype built with Next.js App Router, React, and TypeScript. It includes a landing page, a local sample-property search, market and office sections, and contact links.
+A responsive real estate website prototype developed as part of the **InvestoXpert Frontend Development Technical Assignment**.
 
-## Requirements
+The project recreates the InvestoXpert homepage based on the provided Figma design, focusing on visual accuracy, responsive layouts, reusable components, and Next.js App Router architecture.
 
-- Node.js 20.9 or newer
-- npm (the repository includes `package-lock.json`)
+## 🔗 Project Links
 
-## Run locally
+- **Live Demo:** [Add your deployed website URL]
+- **GitHub Repository:** [Add your GitHub repository URL]
+- **Figma Design Reference:** [InvestoXpert Homepage Design](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1)
 
-From the project root:
+## 🚀 Features
+
+- Responsive homepage for desktop, tablet, and mobile devices.
+- Real estate landing page with multiple content sections.
+- Property search interface with Buy, Rent, Commercial, and AI options.
+- Featured property cards with category filters.
+- City-wise real estate market sections.
+- Market insights and recognition sections.
+- Consultation and contact sections.
+- Office locations and company statistics.
+- Testimonial and event gallery sections.
+- Reusable React components.
+- Local image assets for optimized and consistent presentation.
+- Property search results with query-based filtering.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework and App Router |
+| React | Component-based UI development |
+| TypeScript | Type safety and maintainable code |
+| JavaScript | Interactive functionality |
+| Tailwind CSS / CSS | Styling and responsive layouts |
+| Next.js Image | Image optimization |
+| Google Fonts (Poppins) | Typography |
+
+## 📁 Project Structure
+
+```text
+investoxpert/
+│
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   └── properties/
+│       └── page.tsx
+│
+├── components/
+│   ├── BrandLogo.tsx
+│   ├── FeaturedProjects.tsx
+│   ├── Scroller.tsx
+│   ├── SearchPanel.tsx
+│   ├── SectionIcon.tsx
+│   └── ui.tsx
+│
+├── lib/
+│   └── data.ts
+│
+├── public/
+│   └── img/
+│       ├── investoxpert-logo.svg
+│       └── [Homepage image assets]
+│
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
+```
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js 20.9 or later
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd investoxpert
+```
+
+3. Install dependencies:
 
 ```bash
 npm ci
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). To stop the development server, press `Ctrl+C` in the terminal where it is running.
-
-## Available commands
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server. |
-| `npm run typecheck` | Run TypeScript with `tsc --noEmit`. |
-| `npm run build` | Create a production build; Next.js also runs TypeScript validation. |
-| `npm run start` | Serve the production build. Run `npm run build` first. |
-
-There is currently no test, lint, or format script in `package.json`.
-
-## How the site is organized
+5. Open your browser:
 
 ```text
-app/
-  layout.tsx              Shared HTML shell, Poppins font, metadata, and footer
-  page.tsx                Homepage and its content sections
-  globals.css             Site-wide styles, grids, and responsive breakpoints
-  properties/
-    page.tsx              Search-results route
-components/
-  BrandLogo.tsx           Shared InvestoXpert logo
-  FeaturedProjects.tsx    Homepage property cards and client-side filters
-  Scroller.tsx            Horizontal event gallery and scroll controls
-  SearchPanel.tsx         Buy/Rent/AI search controls
-  SectionIcon.tsx         Inline SVG icons used in feature and value sections
-  ui.tsx                  Shared image and section-heading components
-lib/
-  data.ts                 Sample projects and homepage copy/data
-public/
-  img/                    Logo and local image assets
+http://localhost:3000
 ```
 
-### Homepage (`/`)
+## 📜 Available Scripts
 
-The homepage is implemented in `app/page.tsx`. In order, it contains:
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run typecheck` | Checks TypeScript types |
+| `npm run build` | Creates an optimized production build |
+| `npm run start` | Starts the production server |
 
-1. Hero image, logo, headline, and contact link
-2. Property search panel
-3. Developer-name strip
-4. Filterable featured-project cards
-5. City market cards
-6. Market insight and award/recognition cards
-7. Consultation banner and reasons to choose InvestoXpert
-8. Office cards, statistics, and testimonial section
-9. Past-event image carousel
-10. Property journey steps, company values, and contact/FAQ sections
+## 🧩 Implementation Approach
 
-The homepage is prerendered and revalidated hourly (`export const revalidate = 3600`). Interactive parts are client components: the search tabs, project filters, and event scroller.
+### 1. Component-Based Architecture
 
-### Property search (`/properties`)
+The homepage is divided into reusable React components to maintain clean code, readability, and easier maintenance.
 
-The search form in `components/SearchPanel.tsx` submits a GET request to `/properties`. For example:
+Major components include:
+
+- `BrandLogo` – Shared brand identity.
+- `SearchPanel` – Property search interface.
+- `FeaturedProjects` – Featured property cards and filtering.
+- `Scroller` – Horizontal event gallery.
+- `SectionIcon` – Reusable SVG icons.
+- `ui` – Shared image and section-heading components.
+
+### 2. Next.js App Router
+
+The project uses the Next.js App Router for file-system-based routing.
+
+- `app/page.tsx` – Main homepage.
+- `app/layout.tsx` – Root layout, fonts, metadata, and shared structure.
+- `app/properties/page.tsx` – Property search results page.
+
+### 3. Rendering Strategy: SSR, SSG and ISR
+
+The homepage uses Next.js static prerendering with Incremental Static Regeneration (ISR).
+
+The following configuration is used:
+
+```tsx
+export const revalidate = 3600;
+```
+
+This allows the homepage to be regenerated periodically rather than rendering the complete page on every request.
+
+The project also uses Server Components by default wherever possible, while interactive features such as search controls, project filters, and the event gallery use Client Components.
+
+**Understanding of SSR:**
+
+Server-Side Rendering (SSR) generates HTML on the server for each incoming request. With Next.js App Router, dynamic routes can use request-time rendering when needed.
+
+SSR can improve initial page delivery and SEO because users and search engines receive rendered HTML instead of relying entirely on client-side JavaScript.
+
+### 4. Property Search Functionality
+
+The property search interface submits search parameters through URL query strings.
+
+Example:
 
 ```text
 /properties?mode=Buy&type=Residential&q=gurgaon
 ```
 
-The route reads its query parameters on the server and filters the sample projects in `lib/data.ts`. The keyword search is a case-insensitive substring match against the project name, location, and developer. The default selection is residential properties for sale.
+The properties route reads these parameters on the server and filters the available sample property data.
 
-- **Buy / Residential:** Searches the current sample listings.
-- **Rent:** Shows a message that online rental listings are not available.
-- **Commercial:** Shows a message that online commercial listings are not available.
-- **AI ✦:** Clearly reports that AI-assisted search is not connected.
-- **No matches:** Shows an empty state with a link to contact an advisor.
+Currently, the search functionality uses local sample data rather than a live property inventory API.
 
-Search data is local and hard-coded. This route is not connected to an inventory system, API, CMS, or database.
+### 5. Responsive Design
 
-## Components and content
+The homepage uses responsive CSS layouts and breakpoints to support different screen sizes.
 
-- `components/FeaturedProjects.tsx` filters and renders featured cards. Its available categories depend on the tags and dates assigned to each item in `lib/data.ts`; categories with no matching sample listing show an empty message.
-- `components/Scroller.tsx` scrolls the event gallery horizontally. Its Previous/Next buttons scroll by one gallery width.
-- `components/SectionIcon.tsx` provides decorative vector icons; the SVGs are hidden from assistive technology because they do not convey additional text.
-- `components/ui.tsx` provides the shared `Img` helper (local Next.js image) and `Heading` component.
-- `lib/data.ts` contains editable arrays for projects, cities, market insights, awards, reasons, offices, statistics, journey steps, company values, and FAQ questions. Most of the homepage is populated from these arrays.
-- `app/layout.tsx` sets the document language, shared Poppins font, site metadata, and footer. Update its contact details and footer content if the business information changes.
+The main responsive breakpoints are:
 
-## Images and logos
+- Desktop: Above 900px
+- Tablet: 700px–900px
+- Mobile: Below 700px
 
-The supplied vector brand mark is stored at `public/img/investoxpert-logo.svg` and is displayed by `components/BrandLogo.tsx` in the header and footer. Keep this file's white wordmark on a dark background so it remains legible.
+The layouts, grids, navigation, search interface, and content sections adapt to smaller screens.
 
-The homepage photos use local assets with a `-clear.jpg` suffix. The names correspond to their usage:
+## 🖥️ Available Routes
 
-| Filename pattern | Section |
-| --- | --- |
-| `hero-clear.jpg` | Homepage hero |
-| `project1-clear.jpg` … `project4-clear.jpg` | Featured property cards; mapped in `lib/data.ts` |
-| `city1-clear.jpg` … `city5-clear.jpg` | City market cards |
-| `insight1-clear.jpg` … `insight4-clear.jpg` | Market insight cards |
-| `award1-clear.jpg` … `award4-clear.jpg` | Award/recognition cards |
-| `consult-clear.jpg` | Consultation banner background (referenced in CSS) |
-| `office1-clear.jpg` … `office8-clear.jpg` | Office cards |
-| `story1-clear.jpg` … `story4-clear.jpg` | Testimonial section |
-| `event1-clear.jpg` … `event4-clear.jpg` | Event carousel |
-| `dream-clear.jpg`, `family-clear.jpg`, `team-clear.jpg`, `faq-clear.jpg` | Journey, connection, values, and contact sections |
-| `stepA1-clear.jpg` … `stepA3-clear.jpg`, `stepB1-clear.jpg` … `stepB3-clear.jpg` | Journey-step cards |
+| Route | Description |
+|---|---|
+| `/` | InvestoXpert homepage |
+| `/properties` | Property search results |
 
-Use the `Img` helper for content images; use `next/image` directly for specialized cards. When replacing an asset, preserve its filename or update every corresponding reference. The helper expects a name without an extension and resolves it under `/public/img`.
+## ⚠️ Current Limitations
 
-**Prototype content warning:** The replacement photos are stock/representative images, not verified photos of InvestoXpert offices, clients, events, awards, or properties. Confirm rights and replace them with approved, genuine business assets before publishing. Likewise, verify all project prices, dates, developer relationships, award claims, testimonials, addresses, and company statistics against current approved sources. Some older prototype JPGs remain in `public/img`; check that they are unused before removing them.
+This project is a frontend prototype created for demonstration purposes.
 
-## Responsive layout
+- Property listings use static sample data.
+- Rental and commercial property inventory is not connected.
+- AI-powered property search is not integrated with an AI backend.
+- No authentication or user account system is implemented.
+- No live database or property management API is connected.
+- Some navigation and project detail links use placeholder destinations.
+- Business information, testimonials, and property details are demonstration content and require verification.
 
-Responsive styles live in `app/globals.css`. The main layout changes at 900px and 700px. Check both breakpoints when editing grids, cards, the search form, or the event scroller. The website has been manually checked at desktop and narrow mobile widths.
+## 🔮 Future Improvements
 
-## Current prototype limitations
+- Integrate a real estate inventory API.
+- Implement individual property detail pages.
+- Add backend-powered property search and filtering.
+- Integrate AI-powered property recommendations.
+- Add authentication and user accounts.
+- Connect contact forms to a backend service.
+- Add automated testing and accessibility improvements.
 
-- Property inventory consists of four static residential-sale examples. Search only filters those examples.
-- There is no real rental or commercial inventory, AI search integration, account system, backend, database, or CMS.
-- The homepage project filters can show no matches when sample data has no corresponding tag/category.
-- “View Details,” city exploration, and several contact calls-to-action lead to the contact section; individual project detail pages are not implemented.
-- FAQ answers are generic contact prompts, not detailed responses.
-- The testimonial area is not connected to video playback. Names, quotations, awards, and business claims should be validated before public use.
-- Developer names are displayed as text, not official developer logo files.
+## 👨‍💻 Developer
 
-## Before launch
+**Ritik Raj**
 
-1. Replace prototype photos and sample content with approved, current assets and verified information.
-2. Connect property search and category filters to a maintained inventory source.
-3. Implement the advertised rental, commercial, and AI-search experiences—or remove/disable those options.
-4. Add real FAQ answers and working destinations for project details and footer links.
-5. Run `npm run typecheck` and `npm run build`, then test the production build on desktop and mobile.
+Full Stack Developer | Next.js | React | TypeScript | Node.js
 
+- GitHub: https://github.com/ritik5504
+- LinkedIn: https://www.linkedin.com/in/ritik5504/
+
+---
+
+**Developed as part of the InvestoXpert Frontend Development Technical Assignment.**
